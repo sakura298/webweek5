@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PhotoVibes Blog</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Playfair+Display&family=Roboto+Slab&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.5;
+    color: #333;
+    scroll-behavior: smooth;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  header {
+    background: lightgreen;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Roboto Slab', serif;
+  }
+  header > div {
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  nav a {
+    position: relative;
+    padding-bottom: 3px;
+    font-weight: 600;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #ff6b6b;
+    left: 0; bottom: 0;
+    transition: width 0.3s;
+  }
+  nav a:hover::after {
+    width: 100%;
+  }
+  section:first-of-type {
+    height: 80vh;
+    color: rgb(143, 21, 21);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    font-family: 'Playfair Display', serif;
+  }
+  section:first-of-type::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 0;
+  }
+  section:first-of-type > div {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+  h1 {
+    font-size: 3rem;
+  }
+  h1 span {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 300;
+    font-size: 1.8rem;
+    display: block;
+  }
+  button {
+    background: #ab1fa9;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  button::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.5);
+    top: 50%; left: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+    
+  }
+  button:active::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    transition: 0s;
+  }
+  main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-align: center;
+  }
+  #blog{
+    background-image: url(pic1.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100%;
+  }
+  .posts {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  article {
+    background: #fafafa;
+    width: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  article:hover {
+    transform: translateY(-8px);
+  }
+  img {
+    width: 100%;
+    display: block;
+    transition: transform 0.3s;
+  }
+  article:hover img {
+    transform: scale(1.1);
+  }
+  article div {
+    padding: 15px;
+  }
+  article h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+  }
+  article p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+  }
+  article a {
+    color: #ff6b6b;
+    font-weight: 600;
+  }
+  article a:hover {
+    color: #ff4b4b;
+  }
+  .categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  button.category {
+    background: #3d3bc1;
+    border: none;
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+  }
+  button.category span {
+    font-size: 0.7rem;
+    font-family: 'Open Sans', sans-serif;
+    margin-top: 5px;
+  }
+  button.category:hover {
+    background: #ff4b4b;
+    transform: scale(1.2);
+  }
+  form {
+    background: #222;
+    color: white;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  form h2 {
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+  }
+  input:focus {
+    outline: 2px solid #ff6b6b;
+  }
+  form button {
+    background: skyblue;
+    border: none;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: box-shadow 0.3s ease;
+  }
+  form button:hover {
+    box-shadow: 0 0 12px #ff6b6b;
+  }
+  @media (max-width: 700px) {
+    .posts {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+
+
+ 
+</style>
+</head>
+<body>
+
+<header>
+  <div>Arigato</div>
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#contacts">Contacts</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="hero">
+  <div>
+    <h1>Click  <span>pictures</span></h1>
+    <button>Explore </button>
+  </div>
+</section>
+
+<main>
+  <section id="blog">
+    <h2>Latest Posts</h2>
+    <div class="posts">
+      <article>
+        <img src="pic2.jpg" alt="Blog post 1" />
+        <div>
+          <h3>Mastering Portraits</h3>
+          <p>Tips and tricks to capture stunning portraits that tell a story.</p>
+          <a href="#">Read More</a>
+        </div>
+      </article>
+      <article>
+        <img src="pic3.jpg" alt="Blog post 2" />
+        <div>
+          <h3>Exploring Landscapes</h3>
+          <p>Discover the secrets to breathtaking landscape photography.</p>
+          <a href="#">Read More</a>
+        </div>
+      </article>
+      <article>
+        <img src="images (1).jfif" alt="Blog post 3" />
+        <div>
+          <h3>Night Photography</h3>
+          <p>How to shoot stunning photos under the stars.</p>
+          <a href="#">Read More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="categories">
+    <h2>Categories</h2>
+    <div class="categories">
+      <button class="category"><i class="fas fa-camera"></i><span>Gear</span></button>
+      <button class="category"><i class="fas fa-mountain"></i><span>Nature</span></button>
+      <button class="category"><i class="fas fa-portrait"></i><span>Portraits</span></button>
+      <button class="category"><i class="fas fa-city"></i><span>Urban</span></button>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <form>
+      <h2>Subscribe</h2>
+      <input type="text" placeholder="Name" required />
+      <input type="email" placeholder="Email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+</main>
+
+
+</body>
+</html>
