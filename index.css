@@ -1,0 +1,173 @@
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-image: url(pic1.jpg);
+  background-repeat: no repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  color: #333;
+  line-height: 1.6;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #7ea0cd;
+  color: #fff;
+  padding: 10px;
+}
+
+header i {
+  color: blue;
+}
+
+nav a {
+  color: black;
+  margin: 0 1rem;
+ 
+ 
+  font-family: 'Montserrat', sans-serif;
+
+}
+
+nav a:hover {
+  color: red;
+}
+
+
+#heading {
+  background-image: url(pic2.jpg);
+  background-repeat: no repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  padding: 100px;
+  color: #011714;
+}
+
+#heading h1 {
+  font-family: 'Lobster', cursive;
+  font-size: 3rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+  margin-bottom: 2rem;
+}
+
+#heading button {
+  padding: 20px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  
+  background: #ff4757;
+  color: white;
+  
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+
+
+
+#heading button:hover {
+  transform: scale(1.05);
+}
+
+
+#blog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 3rem;
+}
+
+#blog article {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#blog article:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+#categories {
+  text-align: center;
+  padding: 2rem;
+}
+
+#categories button {
+  margin: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 50%;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+#categories button:hover {
+  transform: scale(1.2);
+  background: #ff4757;
+}
+
+
+#subscribe {
+
+  text-align: center;
+  padding: 3rem;
+}
+
+#subscribe form {
+  display: inline-block;
+  text-align: left;
+  color: rgb(19, 0, 0);
+}
+
+#subscribe input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#subscribe input[type="submit"] {
+  background: blue;
+  color: white;
+  border: none;
+ 
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#subscribe input[type="submit"]:hover {
+  box-shadow: 0 0 15px #ff4757;
+  transform: scale(1.05);
+}
+
+
+footer {
+  background: gray;
+  text-align: center;
+  padding: 20px;
+}
+
+footer i {
+  margin: 0 1rem;
+  color: #fff;
+  transition: transform 0.4s ease;
+}
+
+footer i:hover {
+  transform: rotate(20deg) scale(1.2);
+  color: #ff4757;
+}
